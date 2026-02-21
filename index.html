@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Quiz VTC</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="container">
+    <h1>Quiz VTC</h1>
+
+    <div class="topbar">
+      <div id="modeLabel">Mode : —</div>
+      <div id="progressLabel">—</div>
+      <div id="timerLabel" class="timer hidden">⏱ 00:00</div>
+    </div>
+
+    <h2>Choisis un mode</h2>
+    <div class="row wrap">
+      <button id="btnCourse" class="btn">📘 Mode Cours (corrigé)</button>
+      <button id="btnExam" class="btn">📝 Mode Examen (chrono)</button>
+    </div>
+
+    <div id="examSettings" class="card hidden">
+      <h3>Réglages Examen</h3>
+
+      <div class="row wrap">
+        <label class="lab">Durée (minutes)</label>
+        <input id="examMinutes" type="number" min="1" value="60">
+      </div>
+
+      <div class="row wrap">
+        <label class="lab">Nombre de questions</label>
+        <input id="examCount" type="number" min="1" value="40">
+      </div>
+
+      <div class="muted">Questions tirées aléatoirement (Taxi ignoré).</div>
+    </div>
+
+    <h2>Choisis un thème</h2>
+    <div id="themeList" class="row wrap"></div>
+
+    <div class="row wrap">
+      <button id="btnStartAll" class="btn secondary">Démarrer (tous les thèmes)</button>
+      <button id="btnExamBlank" class="btn secondary">✅ Examen blanc</button>
+    </div>
+
+    <div id="quizBox" class="card hidden">
+      <h2 id="questionTitle">Question</h2>
+      <div id="questionText" class="question"></div>
+
+      <div id="answersEl" class="answers"></div>
+
+      <div class="row wrap">
+        <button id="checkBtn" class="btn">Valider</button>
+        <button id="nextBtn" class="btn secondary">Suivant</button>
+        <button id="endBtn" class="btn danger">Terminer</button>
+      </div>
+
+      <div id="feedbackEl" class="feedback hidden"></div>
+    </div>
+
+    <div id="resultBox" class="card hidden">
+      <h2>Résultat</h2>
+      <div id="scoreText"></div>
+
+      <div class="row wrap">
+        <button id="retryWrongBtn" class="btn secondary">Refaire les erreurs</button>
+        <button id="restartBtn" class="btn">Recommencer</button>
+      </div>
+
+      <div id="correctionEl" class="correction"></div>
+    </div>
+
+    <div class="footer">Quiz VTC — Questions dans <b>questions.js</b></div>
+  </div>
+
+  <!-- IMPORTANT : questions.js AVANT app.js -->
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
